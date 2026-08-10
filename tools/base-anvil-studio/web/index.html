@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base Anvil Studio • Coinbase Local L2 Node Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="logo-area">
+      <div class="logo-badge">
+        <span class="logo-glow"></span>
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 6v12M6 12h12"></path>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">BASE <span class="badge-anvil">ANVIL L2 NODE</span></h1>
+        <p class="brand-subtitle">Coinbase Base Foundry Fork • L1/L2 Gas Model & Precompiles</p>
+      </div>
+    </div>
+
+    <!-- Chain ID Pill -->
+    <div class="chain-pill">
+      <span class="pulse-dot"></span>
+      <span>Base Mainnet (8453)</span>
+      <span class="op-tag">OP-Stack Engine</span>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-tab="node">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+      Local L2 Node Miner
+    </button>
+    <button class="nav-tab" data-tab="gas">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+      Base L1/L2 Gas Calculator
+    </button>
+    <button class="nav-tab" data-tab="precompiles">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+      Base Precompiles Registry
+    </button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Tab 1: Node Miner -->
+    <section id="tab-node" class="tab-pane active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="pill-highlight">🔵 Base-Specific Foundry Anvil Fork</div>
+          <h2>Local Base L2 Block Mining & RPC Console</h2>
+          <p>
+            Simulate Base L2 block execution, test L1/L2 gas fee scalars, and impersonate any Base address locally.
+          </p>
+        </div>
+      </div>
+
+      <div class="layout-grid mt-4">
+        <!-- Control Card -->
+        <div class="card">
+          <div class="card-header">
+            <h3>⛏️ Mine Base Anvil Block</h3>
+            <button class="btn btn-primary btn-sm" id="btn-mine-block">Mine Block</button>
+          </div>
+          <p class="text-muted" style="font-size: 0.85rem;">Trigger instant 2-second Base L2 block production.</p>
+          <div class="mt-3">
+            <button class="btn btn-gradient btn-lg" id="btn-toggle-auto">
+              ▶️ Start Auto-Block Mining (1 block/sec)
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Mined Blocks Ledger -->
+        <div class="card">
+          <div class="card-header">
+            <h3>📜 Mined Base L2 Blocks</h3>
+          </div>
+          <div class="ledger-list" id="blocks-container">
+            <div class="empty-state">Click "Mine Block" to generate local Base blocks.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Gas Calculator -->
+    <section id="tab-gas" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <h3>⛽ Base L1 Data Fee + L2 Execution Gas Estimator</h3>
+        </div>
+
+        <form id="gas-form" class="token-form">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Execution Gas Limit</label>
+              <input type="number" id="gas-limit" class="form-input" value="120000" required />
+            </div>
+            <div class="form-group">
+              <label>Calldata Size (Bytes)</label>
+              <input type="number" id="calldata-bytes" class="form-input" value="256" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gradient btn-lg mt-3">
+            ⛽ Calculate Total Base Gas Fee
+          </button>
+        </form>
+
+        <div class="json-inspector mt-3">
+          <div class="inspector-header"><span>Gas Breakdown Output</span></div>
+          <pre id="gas-json-box">Click "Calculate Total Base Gas Fee" to view fee breakdown.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Precompiles -->
+    <section id="tab-precompiles" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <h3>🔵 Base L2 Precompiles Registry</h3>
+        </div>
+        <div class="precompiles-grid" id="precompiles-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Base Anvil Studio • Maintained by Base / Coinbase • Open Source Foundry Tooling</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
